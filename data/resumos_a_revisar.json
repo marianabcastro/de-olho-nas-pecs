@@ -1,5 +1,14 @@
 [
  {
+  "id": "s8786193",
+  "sigla": "PEC 1/2025",
+  "titulo": "Corrige o fundo do Distrito Federal pela receita da União",
+  "versao": "Redação para o segundo turno no Senado",
+  "data": "2026-12-02",
+  "url": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/84cb2363-e323-48f8-9402-55cdd3c58243",
+  "semelhanca": 0.56
+ },
+ {
   "id": "s8060121",
   "sigla": "PEC 7/2021",
   "titulo": "Coloca o direito à qualidade do ar entre os direitos fundamentais",
@@ -16,15 +25,6 @@
   "data": "2026-12-02",
   "url": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/a786e06b-11cd-40b2-938c-ce9a3127fb0b",
   "semelhanca": 0.16
- },
- {
-  "id": "s8786193",
-  "sigla": "PEC 1/2025",
-  "titulo": "Corrige o fundo do Distrito Federal pela receita da União",
-  "versao": "Parecer aprovado em comissão ou no plenário do Senado",
-  "data": "2026-12-02",
-  "url": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/dfd98024-30fd-452f-ba91-af68f1b99307",
-  "semelhanca": 0.21
  },
  {
   "id": "c2500080",
