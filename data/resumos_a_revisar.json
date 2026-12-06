@@ -3,10 +3,10 @@
   "id": "s8786193",
   "sigla": "PEC 1/2025",
   "titulo": "Corrige o fundo do Distrito Federal pela receita da União",
-  "versao": "Redação para o segundo turno no Senado",
-  "data": "2026-12-02",
-  "url": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/84cb2363-e323-48f8-9402-55cdd3c58243",
-  "semelhanca": 0.56
+  "versao": "Texto aprovado no Senado",
+  "data": "2026-12-03",
+  "url": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/b59e34e7-c0f6-4c7a-90f8-7dcdfebb8dc2",
+  "semelhanca": 0.53
  },
  {
   "id": "s8060121",
@@ -25,6 +25,24 @@
   "data": "2026-12-02",
   "url": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/a786e06b-11cd-40b2-938c-ce9a3127fb0b",
   "semelhanca": 0.16
+ },
+ {
+  "id": "c2233802",
+  "sigla": "PEC 221/2019",
+  "titulo": "Reduz a jornada para 40 horas e garante 2 dias de folga por semana",
+  "versao": "Texto aprovado no Senado",
+  "data": "2026-12-01",
+  "url": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/05de6ed3-6a07-484e-b0c2-db806e0e4793",
+  "semelhanca": null
+ },
+ {
+  "id": "c2284555",
+  "sigla": "PEC 14/2021",
+  "titulo": "Garante aposentadoria especial a agentes comunitários de saúde",
+  "versao": "Texto aprovado no Senado",
+  "data": "2026-12-01",
+  "url": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/29a31bf6-88e5-4f38-8e57-a0979c80977d",
+  "semelhanca": null
  },
  {
   "id": "c2500080",
