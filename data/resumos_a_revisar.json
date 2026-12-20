@@ -1,5 +1,14 @@
 [
  {
+  "id": "c2500080",
+  "sigla": "PEC 18/2025",
+  "titulo": "Reorganiza a segurança pública: sistema nacional, fundos, polícias municipais e penas mais duras",
+  "versao": "Texto aprovado no Senado",
+  "data": "2026-12-18",
+  "url": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/166647f6-3eb0-43c8-8965-8bdeafc49814",
+  "semelhanca": null
+ },
+ {
   "id": "c1228863",
   "sigla": "PEC 32/2015",
   "titulo": "Reduz a maioridade penal e civil para 16 anos e torna o voto obrigatório aos 16",
@@ -61,15 +70,6 @@
   "data": "2026-12-01",
   "url": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/29a31bf6-88e5-4f38-8e57-a0979c80977d",
   "semelhanca": null
- },
- {
-  "id": "c2500080",
-  "sigla": "PEC 18/2025",
-  "titulo": "Reorganiza a segurança pública: sistema nacional, fundos, polícias municipais e penas mais duras",
-  "versao": "Redação para o segundo turno no Senado",
-  "data": "2026-11-03",
-  "url": "https://legis.senado.leg.br/sdleg-getter/dadosabertos/documento/763e8e44-a9c5-4bcd-be7a-8ef444910e21",
-  "semelhanca": 0.16
  },
  {
   "id": "s7822487",
