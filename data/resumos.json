@@ -16672,5 +16672,34 @@
    "fonte": "texto original da PEC na Câmara",
    "url": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3221199"
   }
+ },
+ "c2119881": {
+  "titulo": "Reforma da Previdência de 2016: idade mínima de 65 anos para todos (arquivada)",
+  "oQueMuda": "Esta era a reforma da Previdência enviada pelo governo em 2016. Pelo texto original, homens e mulheres, do INSS e do serviço público, só poderiam se aposentar com 65 anos de idade e 25 anos de contribuição. O valor da aposentadoria começaria em 51% da média dos salários, mais 1 ponto por ano de contribuição. A pensão por morte seria de 50%, mais 10 pontos por dependente. A idade para receber o BPC, o benefício para idosos de baixa renda, subiria para 70 anos. Quem estava perto de se aposentar (homens a partir de 50 anos e mulheres a partir de 45) teria uma regra de transição, com um tempo extra de contribuição.",
+  "quemAfeta": "Trabalhadores do INSS e servidores públicos, pensionistas e idosos de baixa renda que recebem o BPC.",
+  "porQueImporta": "Em 2017, a comissão especial aprovou um texto diferente, mas a proposta não chegou a ser votada no plenário da Câmara. A reforma da Previdência foi feita depois por outra PEC, que virou a Emenda Constitucional 103, de 2019. Em dezembro de 2026, esta PEC foi arquivada como prejudicada, porque a Câmara aprovou a PEC 26/2026 (do Ajuste Fiscal), que estava juntada a ela.",
+  "fonte": "revisado",
+  "apelido": "Reforma da Previdência de 2016",
+  "en": {
+   "titulo": "2016 pension reform: minimum retirement age of 65 for everyone (archived)",
+   "oQueMuda": "This was the pension reform the government sent in 2016. Under the original text, men and women, in the INSS (the national social security system) and in public service, could only retire at 65 with 25 years of contributions. The pension would start at 51% of average earnings, plus 1 point per year of contributions. Survivor pensions would be 50%, plus 10 points per dependent. The age to receive the BPC, the benefit for low-income elderly people, would rise to 70. People close to retirement (men aged 50 or more and women aged 45 or more) would have a transition rule, with extra contribution time.",
+   "quemAfeta": "INSS workers and public servants, survivor pensioners and low-income elderly people who receive the BPC.",
+   "porQueImporta": "In 2017 the special committee approved a different text, but the proposal never reached a floor vote in the Chamber. Pension reform was later done by another PEC, which became Constitutional Amendment 103 of 2019. In December 2026, this PEC was archived as moot, because the Chamber approved PEC 26/2026 (the fiscal adjustment), which had been attached to it.",
+   "apelido": "2016 pension reform"
+  },
+  "es": {
+   "titulo": "Reforma previsional de 2016: edad mínima de 65 años para todos (archivada)",
+   "oQueMuda": "Esta era la reforma previsional que el gobierno envió en 2016. Según el texto original, hombres y mujeres, del INSS (el sistema nacional de seguridad social) y del servicio público, solo podrían jubilarse con 65 años de edad y 25 años de aportes. La jubilación empezaría en el 51% del promedio de los salarios, más 1 punto por año de aportes. La pensión por fallecimiento sería del 50%, más 10 puntos por dependiente. La edad para recibir el BPC, el beneficio para adultos mayores de bajos ingresos, subiría a 70 años. Quien estaba cerca de jubilarse (hombres desde 50 años y mujeres desde 45) tendría una regla de transición, con un tiempo extra de aportes.",
+   "quemAfeta": "Trabajadores del INSS y servidores públicos, pensionistas y adultos mayores de bajos ingresos que reciben el BPC.",
+   "porQueImporta": "En 2017 la comisión especial aprobó un texto distinto, pero la propuesta no llegó a votarse en el pleno de la Cámara. La reforma previsional se hizo después con otra PEC, que se convirtió en la Enmienda Constitucional 103 de 2019. En diciembre de 2026, esta PEC fue archivada por quedar prejudicada, porque la Cámara aprobó la PEC 26/2026 (del Ajuste Fiscal), que estaba unida a ella.",
+   "apelido": "Reforma previsional de 2016"
+  },
+  "base": {
+   "versao": "original",
+   "conferido": "texto",
+   "data": "2026-12-27",
+   "fonte": "texto original da PEC na Câmara",
+   "url": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=1514975"
+  }
  }
 }

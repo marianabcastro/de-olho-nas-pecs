@@ -179,6 +179,22 @@ def menciona_pec(texto, numero, ano):
     return bool(re.search(rf"(?:PEC|Constitui[çc][ãa]o|Constitucional)[\s-]*(?:n[º°o.]*\s*)?{numero}\s*(?:/|,\s*de\s*){ano}\b", texto or "", re.I))
 
 
+_EXISTE = {}   # (numero, ano) -> ids das PECs com esse número na Câmara
+
+
+def de_outra_pec(descricao, pid):
+    """A votação aprovou outra PEC que estava apensada a esta? (ex.: a PEC 26/2026 foi votada dentro da
+    PEC 287/2016, que depois ficou prejudicada). Só conta se a PEC citada existe na Câmara com outro id:
+    quando a citada não existe mais, é o número antigo desta mesma PEC (PEC 383/2017 → PEC 7/2026)."""
+    for m in RX_PRINCIPAL.finditer(descricao or ""):
+        nk = (int(m.group(1)), int(m.group(2)))
+        if nk not in _EXISTE:
+            _EXISTE[nk] = {x["id"] for x in (get(f"{CAMARA}/proposicoes?siglaTipo=PEC&numero={nk[0]}&ano={nk[1]}") or {}).get("dados") or []}
+        if _EXISTE[nk] and int(pid) not in _EXISTE[nk]:
+            return True
+    return False
+
+
 def camara_votacoes(pid, so_da=None):
     """Votações de plenário em 1º/2º turno da própria PEC, com o voto de cada deputado.
     so_da=(numero, ano): lê as votações de outra PEC (a principal, à qual esta estava apensada)
@@ -189,6 +205,8 @@ def camara_votacoes(pid, so_da=None):
         if v["siglaOrgao"] != "PLEN" or v.get("proposicaoObjeto"):
             continue
         if so_da and not menciona_pec(v.get("descricao"), *so_da):
+            continue
+        if not so_da and de_outra_pec(v.get("descricao"), pid):
             continue
         turno = turno_do_texto(v["descricao"])
         if not turno:
@@ -660,6 +678,10 @@ def main():
     # PECs que já passaram pelo plenário da Câmara mas estão sem votação guardada (ex.: votadas apensadas
     # a outra PEC, antes de o robô saber procurar lá): baixa de novo, até achar
     sem_voto = [int(i[1:]) for i, p in cam.items() if p.get("etapa", 0) >= 4 and not p.get("votacoes")]
+    # e as que guardaram votações de outra PEC apensada a elas (baixadas antes desta correção)
+    sem_voto += [int(i[1:]) for i, p in cam.items()
+                 if any(v.get("casa") == "camara" and RX_PRINCIPAL.search(v.get("descricao") or "")
+                        and not menciona_pec(v["descricao"], p["numero"], p["ano"]) for v in p.get("votacoes") or [])]
     ids = list(dict.fromkeys(list(ids) + sem_voto))
     print(f"Câmara: {len(ids)} PECs com movimentação ou sem votação guardada; baixando…")
     novos = [p for p in pmap(camara_pec, ids) if p]
