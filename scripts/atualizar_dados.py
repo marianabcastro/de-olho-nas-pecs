@@ -108,7 +108,7 @@ TEMAS = [
     ("Segurança pública", r"segurança pública|polícia|policia|crime|penal|presídio|prisional|armas|guarda municipal|bombeiro"),
     ("Eleições e política", r"eleiç|eleitor|partido|mandato|reeleição|parlamentar|vereador|deputad|senador|candidat|voto|plebiscito"),
     ("Servidores e aposentadoria", r"servidor|aposentad|previd|pensão|remunera|teto|carreira"),
-    ("Meio ambiente e terra", r"ambient|clima|florest|amazôn|indígen|terra|agr[áa]ri|rural|água|mineração"),
+    ("Meio ambiente e terra", r"ambient|clima|florest|amazôn|indígen|terra|agr[áa]ri|rural|água|mineração|bioma|seres não humanos|direitos da natureza"),
     ("Direitos e cidadania", r"direito|mulher|criança|idos|deficiên|igualdade|racial|liberdade|família|moradia|alimenta|renda básica|social"),
     ("Estados e municípios", r"município|estados|distrito federal|federativ|fundo de participação|\bfpm\b|região metropolitana|território"),
     ("Justiça e tribunais", r"judici|tribunal|\bstf\b|supremo|ministério público|magistrat|juiz|defensoria|advocacia"),
