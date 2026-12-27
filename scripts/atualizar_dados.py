@@ -174,12 +174,21 @@ def completar_videos(registros):
             v.update(video_da_votacao(v["idVotacao"]) if v["idVotacao"] else {"video": "", "hora": ""})
 
 
-def camara_votacoes(pid):
-    """Votações de plenário em 1º/2º turno da própria PEC, com o voto de cada deputado."""
+def menciona_pec(texto, numero, ano):
+    """O texto cita a PEC numero/ano ("PEC 26/2026", "Proposta de Emenda à Constituição nº 26, de 2026")?"""
+    return bool(re.search(rf"(?:PEC|Constitui[çc][ãa]o|Constitucional)[\s-]*(?:n[º°o.]*\s*)?{numero}\s*(?:/|,\s*de\s*){ano}\b", texto or "", re.I))
+
+
+def camara_votacoes(pid, so_da=None):
+    """Votações de plenário em 1º/2º turno da própria PEC, com o voto de cada deputado.
+    so_da=(numero, ano): lê as votações de outra PEC (a principal, à qual esta estava apensada)
+    e fica só com as que citam a PEC numero/ano na descrição."""
     r = get(f"{CAMARA}/proposicoes/{pid}/votacoes") or {"dados": []}
     out = []
     for v in r["dados"]:
         if v["siglaOrgao"] != "PLEN" or v.get("proposicaoObjeto"):
+            continue
+        if so_da and not menciona_pec(v.get("descricao"), *so_da):
             continue
         turno = turno_do_texto(v["descricao"])
         if not turno:
@@ -216,6 +225,24 @@ def camara_votacoes(pid):
     return sorted((v for _, v in melhor.values()), key=lambda v: v["turno"])
 
 
+# "à PEC 287/2016", "à(ao) PEC-187/2012", "da PEC 358/2005, principal", "à Proposta de Emenda à Constituição n. 287/2016"
+RX_PRINCIPAL = re.compile(r"(?:PEC|Proposta de Emenda à Constitui[çc][ãa]o)[\s-]*(?:n[º°o.]*\s*)?(\d+)\s*(?:/|,\s*de\s*)(\d{4})", re.I)
+
+
+def principais_da_tramitacao(tram, numero, ano, uri_principal=None):
+    """PECs às quais esta foi apensada, lidas dos despachos de apensação (mais recentes primeiro)."""
+    achadas = []
+    for t in reversed(tram):
+        desp = t.get("despacho") or ""
+        if not re.search(r"apens", desp, re.I):
+            continue
+        for m in RX_PRINCIPAL.finditer(desp):
+            nk = (int(m.group(1)), int(m.group(2)))
+            if nk != (int(numero), int(ano)) and nk not in achadas:
+                achadas.append(nk)
+    return achadas
+
+
 def camara_pec(pid):
     d = get(f"{CAMARA}/proposicoes/{pid}")
     if not d:
@@ -225,6 +252,18 @@ def camara_pec(pid):
     tram = (get(f"{CAMARA}/proposicoes/{pid}/tramitacoes") or {"dados": []})["dados"]
     autores = (get(f"{CAMARA}/proposicoes/{pid}/autores") or {"dados": []})["dados"]
     votacoes = camara_votacoes(pid)
+    if not votacoes:
+        # PEC apensada a outra: a Câmara registra a votação na PEC principal (ex.: PEC 26/2026, votada
+        # apensada à PEC 287/2016; PEC 32/2022, apensada à PEC 24/2019). A apensação some da ficha depois
+        # da votação, então a principal é lida dos despachos.
+        for num, ano in principais_da_tramitacao(tram, d["numero"], d["ano"], d.get("uriPropPrincipal")):
+            achou = (get(f"{CAMARA}/proposicoes?siglaTipo=PEC&numero={num}&ano={ano}") or {}).get("dados") or []
+            for x in achou:
+                votacoes = camara_votacoes(x["id"], so_da=(d["numero"], d["ano"]))
+                if votacoes:
+                    break
+            if votacoes:
+                break
 
     situacao = (st.get("descricaoSituacao") or "").strip()
     orgao = st.get("siglaOrgao") or ""
@@ -277,8 +316,8 @@ def camara_pec(pid):
     for t in tram:
         u = t.get("uriUltimoRelator")
         desc = f"{t.get('descricaoTramitacao') or ''} {t.get('despacho') or ''}"
-        if u and re.search(r"Designa[çc][ãa]o de Relator|Designad[oa] Relator", desc) and (u, t.get("siglaOrgao")) not in relatores_ids:
-            relatores_ids.append((u, t.get("siglaOrgao") or ""))
+        if u and re.search(r"Designa[çc][ãa]o de Relator|Designad[oa] Relator", desc) and not any(x[:2] == (u, t.get("siglaOrgao") or "") for x in relatores_ids):
+            relatores_ids.append((u, t.get("siglaOrgao") or "", (t.get("dataHora") or "")[:4]))
 
     return {
         "id": f"c{pid}",
@@ -414,10 +453,12 @@ def senado_pec(pid, votacoes):
     texto_original, texto_atual = textos.versoes_senado(pid, get)
     rel = get(f"{SENADO}/processo/relatoria?codigoMateria={d.get('codigoMateria')}") or []
     relatores = []
-    for r in rel:
-        item = [r.get("nomeParlamentar"), "senado", r.get("siglaColegiado") or ""]
-        if item[0] and item not in relatores:
-            relatores.append(item)
+    for r in sorted(rel, key=lambda r: r.get("dataDesignacao") or ""):
+        sigla = r.get("siglaColegiado") or ""
+        item = [r.get("nomeParlamentar"), "senado", nome_colegiado(sigla) or sigla]
+        if item[0] and not any(x[:3] == item for x in relatores):
+            ano = (r.get("dataDesignacao") or "")[:4]
+            relatores.append(item + ([ano] if ano else []))
     return {
         "id": f"s{pid}",
         "casa": "senado",
@@ -476,6 +517,9 @@ def juntar(camara, senado):
     (e pode ter mais de um registro, p.ex. quando volta para a Casa de origem: "fase 2")."""
     grupos = {}
     destino = {p["id"]: p for p in camara + senado if p["id"] in MESMA_PEC.values()}
+    # ao mandar uma PEC antiga ao Senado, a Câmara passa a usar o número novo, único no Congresso
+    # (ex.: PEC 383/2017 virou PEC 7/2026 também na API da Câmara); o Senado continua citando o antigo
+    chaves_camara = {(p["numero"], p["ano"]) for p in camara}
     for p in camara + senado:
         chave = None
         if p["id"] in MESMA_PEC and MESMA_PEC[p["id"]] in destino:
@@ -487,6 +531,8 @@ def juntar(camara, senado):
             continue
         if p["casa"] == "camara":
             chave = (p["numero"], p["ano"])
+        elif p.get("origemCamara") and (p["numero"], p["ano"]) in chaves_camara and p["ano"] >= 2019:
+            chave = (p["numero"], p["ano"])    # a Câmara já usa o mesmo número do Senado
         elif p.get("origemCamara"):            # começou na Câmara com outro número (ex.: PEC 31/2007 → PEC 54/2024)
             m = re.match(r"PEC (\d+)/(\d{4})", p["origemCamara"])
             chave = (int(m.group(1)), int(m.group(2))) if m else None
@@ -516,6 +562,9 @@ def juntar(camara, senado):
             outras = sorted({re.sub(r"\s*\(.*?\)", "", r["sigla"]) for r in cam} - {base["sigla"]})
             if outras:
                 base["siglaCamara"] = ", ".join(outras)   # mesmo processo, outro número na Câmara
+        antigos = sorted({r["origemCamara"] for r in sen if r.get("origemCamara")} - {r["sigla"] for r in cam})
+        if origem == "camara" and antigos:
+            base["siglaCamara"] = ", ".join(antigos)    # número que a PEC tinha na Câmara antes de ir ao Senado
         juntadas = sorted({r["sigla"] for r in regs if r["id"] in MESMA_PEC})
         if juntadas:   # a outra PEC em que o mesmo texto foi votado aparece como "na Câmara: PEC X"
             base["siglaCamara"] = ", ".join(juntadas)
@@ -578,17 +627,17 @@ def ler_json(path, padrao):
 
 def resolver_relatores(recs, nomes):
     """Troca as URIs de relatores da Câmara por nomes, usando e completando o cache `nomes`."""
-    uris = sorted({u for p in recs for u, _ in p["_relatoresCamara"] if u not in nomes})
+    uris = sorted({x[0] for p in recs for x in p["_relatoresCamara"] if x[0] not in nomes})
     if uris:
         print(f"  {len(uris)} relatores novos na Câmara; buscando nomes…")
         nomes.update(zip(uris, pmap(lambda u: ((get(u) or {}).get("dados") or {}).get("ultimoStatus", {}).get("nomeEleitoral"), uris)))
     for p in recs:
         rel, vistos = [], set()
-        for u, org in p.pop("_relatoresCamara"):
+        for u, org, *resto in p.pop("_relatoresCamara"):
             org = nome_colegiado(org)
             if nomes.get(u) and org and (nomes[u], org) not in vistos:
                 vistos.add((nomes[u], org))
-                rel.append([nomes[u], "camara", org])
+                rel.append([nomes[u], "camara", org] + ([resto[0]] if resto and resto[0] else []))   # [nome, casa, colegiado, ano]
         p["relatores"] = rel
 
 
@@ -608,7 +657,11 @@ def main():
 
     # ---- Câmara
     ids = camara_ids(desde)
-    print(f"Câmara: {len(ids)} PECs com movimentação; baixando…")
+    # PECs que já passaram pelo plenário da Câmara mas estão sem votação guardada (ex.: votadas apensadas
+    # a outra PEC, antes de o robô saber procurar lá): baixa de novo, até achar
+    sem_voto = [int(i[1:]) for i, p in cam.items() if p.get("etapa", 0) >= 4 and not p.get("votacoes")]
+    ids = list(dict.fromkeys(list(ids) + sem_voto))
+    print(f"Câmara: {len(ids)} PECs com movimentação ou sem votação guardada; baixando…")
     novos = [p for p in pmap(camara_pec, ids) if p]
     resolver_relatores(novos, nomes)
     for p in novos:

@@ -338,7 +338,7 @@ pt: {
   sit_oficial: (s, d, h) => `Situação oficial: "${s}" · última movimentação em ${d} (${h})`,
   caminho_h: "Caminho até virar emenda", votacoes_h: "Votações no plenário", sem_vot: "Ainda não houve votação desta PEC no plenário da Câmara ou do Senado.",
   quem_h: "Quem está envolvido", quem_propos: "Quem propôs", autor: a => `Autor: ${a}`, relatores: "Relatores (quem analisou e deu parecer)", assinaram: n => `Também assinaram (${n})`,
-  colegiado: { "CCJ": "CCJ", "Comissão Especial": "Comissão Especial", "Plenário": "Plenário" },
+  colegiado: { "CCJ": "CCJ", "Comissão Especial": "Comissão Especial", "Plenário": "Plenário", "PLEN": "Plenário" },
   mov_h: "Últimas movimentações", mov_nota: "", fontes_h: "Fontes oficiais", ficha_cam: "Ficha na Câmara ↗", ficha_sen: "Ficha no Senado ↗", texto_comp: "Texto completo ↗",
   ap_turno: "Aprovada neste turno", rej_turno: "Rejeitada neste turno", minimo: n => `mínimo ${n}`, deputados: "deputados", senadores: "senadores",
   vot_aria: (s, t, q) => `${s} votos sim de ${t}; eram necessários ${q}`,
@@ -466,7 +466,7 @@ en: {
   sit_oficial: (s, d, h) => `Official status (in Portuguese): "${s}" · last activity on ${d} (${h})`,
   caminho_h: "Path to becoming an amendment", votacoes_h: "Floor votes", sem_vot: "This PEC hasn't had a floor vote in the Chamber or the Senate yet.",
   quem_h: "Who's involved", quem_propos: "Who proposed it", autor: a => `Author: ${a}`, relatores: "Rapporteurs (who reviewed it and issued an opinion)", assinaram: n => `Also signed (${n})`,
-  colegiado: { "CCJ": "CCJ", "Comissão Especial": "Special Committee", "Plenário": "Floor" },
+  colegiado: { "CCJ": "CCJ", "Comissão Especial": "Special Committee", "Plenário": "Floor", "PLEN": "Floor" },
   mov_h: "Latest activity", mov_nota: "Official records, in Portuguese.", fontes_h: "Official sources", ficha_cam: "Chamber record ↗", ficha_sen: "Senate record ↗", texto_comp: "Full text ↗",
   ap_turno: "Approved in this round", rej_turno: "Rejected in this round", minimo: n => `minimum ${n}`, deputados: "deputies", senadores: "senators",
   vot_aria: (s, t, q) => `${s} yes votes out of ${t}; ${q} were needed`,
@@ -594,7 +594,7 @@ es: {
   sit_oficial: (s, d, h) => `Situación oficial (en portugués): "${s}" · último movimiento el ${d} (${h})`,
   caminho_h: "Camino hasta convertirse en enmienda", votacoes_h: "Votaciones en el pleno", sem_vot: "Esta PEC todavía no se votó en el pleno de la Cámara ni del Senado.",
   quem_h: "Quiénes participan", quem_propos: "Quién la propuso", autor: a => `Autor: ${a}`, relatores: "Relatores (quienes la analizaron y emitieron dictamen)", assinaram: n => `También firmaron (${n})`,
-  colegiado: { "CCJ": "CCJ", "Comissão Especial": "Comisión Especial", "Plenário": "Pleno" },
+  colegiado: { "CCJ": "CCJ", "Comissão Especial": "Comisión Especial", "Plenário": "Pleno", "PLEN": "Pleno" },
   mov_h: "Últimos movimientos", mov_nota: "Registros oficiales, en portugués.", fontes_h: "Fuentes oficiales", ficha_cam: "Ficha en la Cámara ↗", ficha_sen: "Ficha en el Senado ↗", texto_comp: "Texto completo ↗",
   ap_turno: "Aprobada en esta vuelta", rej_turno: "Rechazada en esta vuelta", minimo: n => `mínimo ${n}`, deputados: "diputados", senadores: "senadores",
   vot_aria: (s, t, q) => `${s} votos a favor de ${t}; se necesitaban ${q}`,
@@ -1135,7 +1135,7 @@ function quemHTML(p) {
     <div class="box com-fonte">${fonte(fichaURL(p), L.f_ficha)}
       ${principais.length ? `<p class="label">${L.quem_propos}</p><div class="people">${principais.map(a => pessoaLink(a[0], a[1], L.casa[a[1]])).join("")}</div>` : `<p class="muted small">${esc(L.autor(p.autor))}</p>`}
       ${de ? `<p class="small">${L.texto_de(`<a href="${esc(de.url)}" target="_blank" rel="noopener">${esc(de.sigla)}</a>`, esc(de.autor), dataBR(de.data))}</p>` : ""}
-      ${rel.length ? `<p class="label">${L.relatores}</p><div class="people">${rel.map(r => pessoaLink(r[0], r[1], r[2] ? `${L.colegiado[r[2]] || r[2]} · ${L.casa[r[1]]}` : L.casa[r[1]])).join("")}</div>` : ""}
+      ${rel.length ? `<p class="label">${L.relatores}</p><div class="people">${rel.map(r => pessoaLink(r[0], r[1], [r[2] ? L.colegiado[r[2]] || r[2] : "", L.casa[r[1]], r[3] || ""].filter(Boolean).join(" · "))).join("")}</div>` : ""}
       ${co.length ? `<details><summary>${L.assinaram(co.length)}</summary><div class="people" style="margin-top:10px">${co.map(a => pessoaLink(a[0], a[1])).join("")}</div></details>` : ""}
     </div>
   </section>`;
