@@ -16646,5 +16646,31 @@
     "2026"
    ]
   ]
+ },
+ "c2668448": {
+  "titulo": "Reconhece a natureza como sujeito de direitos e amplia a lista de biomas protegidos",
+  "oQueMuda": "A Constituição passaria a reconhecer a natureza, formada por todos os seres vivos, humanos e não humanos, como sujeito de direitos. A dignidade, hoje garantida à pessoa humana, passaria a valer também para os demais seres da natureza, e o direito ao meio ambiente equilibrado passaria a ser de humanos e não humanos. Os seres não humanos ganhariam o direito de pedir proteção ao poder público, na forma de uma lei, e qualquer dano aos direitos da natureza poderia ser levado à Justiça. Quem causar esse dano ficaria sujeito a punições penais e administrativas, além de ter de reparar o estrago. A PEC também reconhece a relação histórica dos povos indígenas e das comunidades tradicionais com a preservação da natureza. Na lista de biomas que são patrimônio nacional, entrariam o Cerrado, o Pampa e a Caatinga, e a Serra do Mar sairia da lista. Esses biomas passariam a ser sujeitos de direitos. Boa parte dessas mudanças depende de leis que ainda teriam de ser feitas.",
+  "quemAfeta": "Animais, plantas e ecossistemas, que passariam a ter direitos próprios; povos indígenas e comunidades tradicionais; pessoas e empresas cujas atividades afetam o meio ambiente; o poder público, que teria o dever de proteger esses direitos.",
+  "porQueImporta": "Hoje a Constituição protege o meio ambiente como um direito das pessoas e não reconhece direitos próprios da natureza. O Cerrado, o Pampa e a Caatinga não estão na lista de biomas considerados patrimônio nacional.",
+  "fonte": "revisado",
+  "en": {
+   "titulo": "Recognizes nature as a holder of rights and expands the list of protected biomes",
+   "oQueMuda": "The Constitution would recognize nature, made up of all living beings, human and non-human, as a holder of rights. Dignity, today guaranteed to the human person, would also apply to the other beings of nature, and the right to a balanced environment would belong to humans and non-humans alike. Non-human beings would gain the right to ask the government for protection, under a law, and any harm to the rights of nature could be taken to court. Whoever causes that harm would face criminal and administrative penalties, besides having to repair the damage. The PEC also recognizes the historical relationship of Indigenous peoples and traditional communities with the preservation of nature. The Cerrado, the Pampa and the Caatinga would join the list of biomes that are national heritage, and the Serra do Mar would leave it. These biomes would become holders of rights. Much of this depends on laws that would still have to be passed.",
+   "quemAfeta": "Animals, plants and ecosystems, which would have rights of their own; Indigenous peoples and traditional communities; people and companies whose activities affect the environment; the government, which would have the duty to protect these rights.",
+   "porQueImporta": "Today the Constitution protects the environment as a right of people and does not recognize rights of nature itself. The Cerrado, the Pampa and the Caatinga are not on the list of biomes considered national heritage."
+  },
+  "es": {
+   "titulo": "Reconoce a la naturaleza como sujeto de derechos y amplía la lista de biomas protegidos",
+   "oQueMuda": "La Constitución pasaría a reconocer a la naturaleza, formada por todos los seres vivos, humanos y no humanos, como sujeto de derechos. La dignidad, hoy garantizada a la persona humana, valdría también para los demás seres de la naturaleza, y el derecho a un medio ambiente equilibrado sería de humanos y no humanos. Los seres no humanos tendrían derecho a pedir protección al poder público, según una ley, y cualquier daño a los derechos de la naturaleza podría llevarse a la Justicia. Quien cause ese daño quedaría sujeto a sanciones penales y administrativas, además de tener que repararlo. La PEC también reconoce la relación histórica de los pueblos indígenas y las comunidades tradicionales con la preservación de la naturaleza. El Cerrado, la Pampa y la Caatinga entrarían en la lista de biomas que son patrimonio nacional, y la Serra do Mar saldría de ella. Esos biomas pasarían a ser sujetos de derechos. Buena parte de estos cambios depende de leyes que todavía habría que aprobar.",
+   "quemAfeta": "Animales, plantas y ecosistemas, que tendrían derechos propios; pueblos indígenas y comunidades tradicionales; personas y empresas cuyas actividades afectan al medio ambiente; el poder público, que tendría el deber de proteger esos derechos.",
+   "porQueImporta": "Hoy la Constitución protege el medio ambiente como un derecho de las personas y no reconoce derechos propios de la naturaleza. El Cerrado, la Pampa y la Caatinga no están en la lista de biomas considerados patrimonio nacional."
+  },
+  "base": {
+   "versao": "original",
+   "conferido": "texto",
+   "data": "2026-12-27",
+   "fonte": "texto original da PEC na Câmara",
+   "url": "https://www.camara.leg.br/proposicoesWeb/prop_mostrarintegra?codteor=3221199"
+  }
  }
 }

@@ -300,7 +300,7 @@ pt: {
   },
   aqui: " · está aqui", parou: " · parou aqui",
   sit: ["Foi rejeitada e não segue adiante. Para voltar, seria preciso apresentar uma nova PEC.", "Foi aprovada nas duas Casas e virou emenda à Constituição.", "Aprovada. Falta só a cerimônia de promulgação para entrar na Constituição.", "Já foi aprovada pela Câmara. Agora depende do Senado.", "Foi anexada a outra PEC sobre o mesmo assunto. As duas são analisadas juntas.", "Arquivada: não está mais sendo analisada. Pode voltar se algum parlamentar pedir o desarquivamento.", "O próprio autor retirou a proposta.", "Está pronta para ser votada. Só falta ser colocada na pauta.", "Esperando a criação da Comissão Especial, um grupo de deputados que vai analisar o conteúdo da proposta.", "O relator deixou a comissão. É preciso escolher outro para continuar.", "Esperando a escolha de um relator, o parlamentar que vai estudar a proposta e dar um parecer.", "O relator está preparando o parecer, a avaliação dele sobre a proposta.", "Um parlamentar pediu mais tempo para analisar a proposta (pedido de vista).", "Está sendo debatida com especialistas e a sociedade em audiência pública.", "Chegou há pouco ou está em trâmite interno, esperando o próximo passo."],
-  sem_info: "Sem informação",
+  sem_info: "Sem informação", recem: "Acabou de ser apresentada e ainda não foi enviada a nenhuma comissão.", sit_vazia: "ainda não registrada",
   agora_aprov: (casa, data, outra) => `Foi aprovada em dois turnos ${casa} em ${data}. O processo nesta Casa terminou e a proposta seguiu para ${outra}.`,
   voltar: "← Todas as PECs", nao_encontrada: "Não encontramos essa PEC. Ela pode não ter tido movimentação desde 2023.",
   o_que_muda: "O que muda", o_que_vai_mudar: "O que vai mudar, quando for promulgada", o_que_mudaria: "O que mudaria, se for aprovada", o_que_propunha: "O que propunha", quem_afetado: "Quem é afetado", por_que: "Por que importa",
@@ -335,7 +335,7 @@ pt: {
   mudou_desc: (tipo, d) => `O texto mudou em ${d} (${tipo}). O resumo acima já descreve a nova versão. O que mudou:`,
   objetivo_mudou: "Com essa nova versão, o objetivo principal da PEC mudou.",
   agora_h: "O que está acontecendo agora", junto: l => `Ela é analisada junto com a ${l}. Acompanhe por lá.`,
-  sit_oficial: (s, d, h) => `Situação oficial: "${s}" · última movimentação em ${d} (${h})`,
+  sit_oficial: (s, d, h) => `Situação oficial: ${s} · última movimentação em ${d} (${h})`,
   caminho_h: "Caminho até virar emenda", votacoes_h: "Votações no plenário", sem_vot: "Ainda não houve votação desta PEC no plenário da Câmara ou do Senado.",
   quem_h: "Quem está envolvido", quem_propos: "Quem propôs", autor: a => `Autor: ${a}`, relatores: "Relatores (quem analisou e deu parecer)", assinaram: n => `Também assinaram (${n})`,
   colegiado: { "CCJ": "CCJ", "Comissão Especial": "Comissão Especial", "Plenário": "Plenário", "PLEN": "Plenário" },
@@ -428,7 +428,7 @@ en: {
   },
   aqui: " · it's here", parou: " · stopped here",
   sit: ["It was rejected and will not move forward. A new PEC would have to be filed.", "Approved by both chambers and became a constitutional amendment.", "Approved. Only the formal enactment ceremony is left.", "Already approved by the Chamber of Deputies. Now it's up to the Senate.", "Merged into another PEC on the same topic. Both are reviewed together.", "Shelved: no longer under review. It can come back if a member of Congress asks.", "The author withdrew the proposal.", "Ready to be voted. It just needs to be put on the agenda.", "Waiting for the Special Committee to be created, a group of deputies who will review the content.", "The rapporteur left the committee. Another one must be chosen.", "Waiting for a rapporteur to be chosen: the member of Congress who will study the proposal and issue an opinion.", "The rapporteur is preparing an opinion on the proposal.", "A member asked for more time to review it (request for review).", "Being debated with experts and the public in a public hearing.", "Recently filed or in internal processing, waiting for the next step."],
-  sem_info: "No information",
+  sem_info: "No information", recem: "It was just filed and has not yet been sent to any committee.", sit_vazia: "not yet recorded",
   agora_aprov: (casa, data, outra) => `Approved in two rounds ${casa} on ${data}. That chamber is done and the proposal moved on to ${outra}.`,
   voltar: "← All PECs", nao_encontrada: "We couldn't find this PEC. It may not have had any activity since 2023.",
   o_que_muda: "What changes", o_que_vai_mudar: "What will change once enacted", o_que_mudaria: "What would change if approved", o_que_propunha: "What it proposed", quem_afetado: "Who is affected", por_que: "Why it matters",
@@ -463,7 +463,7 @@ en: {
   mudou_desc: (tipo, d) => `The text changed on ${d} (${tipo}). The summary above already describes the new version. What changed (in Portuguese):`,
   objetivo_mudou: "With this new version, the main goal of the PEC changed.",
   agora_h: "What's happening now", junto: l => `It is being reviewed together with ${l}. Follow it there.`,
-  sit_oficial: (s, d, h) => `Official status (in Portuguese): "${s}" · last activity on ${d} (${h})`,
+  sit_oficial: (s, d, h) => `Official status (in Portuguese): ${s} · last activity on ${d} (${h})`,
   caminho_h: "Path to becoming an amendment", votacoes_h: "Floor votes", sem_vot: "This PEC hasn't had a floor vote in the Chamber or the Senate yet.",
   quem_h: "Who's involved", quem_propos: "Who proposed it", autor: a => `Author: ${a}`, relatores: "Rapporteurs (who reviewed it and issued an opinion)", assinaram: n => `Also signed (${n})`,
   colegiado: { "CCJ": "CCJ", "Comissão Especial": "Special Committee", "Plenário": "Floor", "PLEN": "Floor" },
@@ -556,7 +556,7 @@ es: {
   },
   aqui: " · está aquí", parou: " · se detuvo aquí",
   sit: ["Fue rechazada y no sigue adelante. Para volver, habría que presentar una nueva PEC.", "Fue aprobada en las dos Cámaras y se convirtió en enmienda constitucional.", "Aprobada. Solo falta la ceremonia de promulgación.", "Ya fue aprobada por la Cámara de Diputados. Ahora depende del Senado.", "Fue anexada a otra PEC sobre el mismo tema. Ambas se analizan juntas.", "Archivada: ya no se está analizando. Puede volver si algún parlamentario lo pide.", "El propio autor retiró la propuesta.", "Está lista para votarse. Solo falta incluirla en la agenda.", "Esperando la creación de la Comisión Especial, un grupo de diputados que analizará el contenido.", "El relator dejó la comisión. Hay que elegir a otro para continuar.", "Esperando la elección de un relator: el parlamentario que estudiará la propuesta y emitirá un dictamen.", "El relator está preparando su dictamen sobre la propuesta.", "Un parlamentario pidió más tiempo para analizarla (pedido de vista).", "Se está debatiendo con especialistas y la sociedad en una audiencia pública.", "Llegó hace poco o está en trámite interno, esperando el siguiente paso."],
-  sem_info: "Sin información",
+  sem_info: "Sin información", recem: "Acaba de presentarse y todavía no se envió a ninguna comisión.", sit_vazia: "todavía no registrada",
   agora_aprov: (casa, data, outra) => `Fue aprobada en dos vueltas ${casa} el ${data}. El proceso en esa Cámara terminó y la propuesta pasó a ${outra}.`,
   voltar: "← Todas las PECs", nao_encontrada: "No encontramos esta PEC. Puede que no haya tenido movimiento desde 2023.",
   o_que_muda: "Qué cambia", o_que_vai_mudar: "Qué cambiará cuando se promulgue", o_que_mudaria: "Qué cambiaría si se aprueba", o_que_propunha: "Qué proponía", quem_afetado: "A quién afecta", por_que: "Por qué importa",
@@ -591,7 +591,7 @@ es: {
   mudou_desc: (tipo, d) => `El texto cambió el ${d} (${tipo}). El resumen de arriba ya describe la nueva versión. Qué cambió (en portugués):`,
   objetivo_mudou: "Con esta nueva versión, el objetivo principal de la PEC cambió.",
   agora_h: "Qué está pasando ahora", junto: l => `Se analiza junto con la ${l}. Síguela allí.`,
-  sit_oficial: (s, d, h) => `Situación oficial (en portugués): "${s}" · último movimiento el ${d} (${h})`,
+  sit_oficial: (s, d, h) => `Situación oficial (en portugués): ${s} · último movimiento el ${d} (${h})`,
   caminho_h: "Camino hasta convertirse en enmienda", votacoes_h: "Votaciones en el pleno", sem_vot: "Esta PEC todavía no se votó en el pleno de la Cámara ni del Senado.",
   quem_h: "Quiénes participan", quem_propos: "Quién la propuso", autor: a => `Autor: ${a}`, relatores: "Relatores (quienes la analizaron y emitieron dictamen)", assinaram: n => `También firmaron (${n})`,
   colegiado: { "CCJ": "CCJ", "Comissão Especial": "Comisión Especial", "Plenário": "Pleno", "PLEN": "Pleno" },
@@ -767,8 +767,10 @@ const SITUACOES = [/rejeitad/i, /norma jurídica|promulgad/i, /aguardando promul
   /pronta para pauta|pronto para delibera|pronta para a pauta|inclu[íi]da na pauta|ordem do dia/i, /comiss[ãa]o tempor[áa]ria|comiss[ãa]o especial/i, /devolu[çc][ãa]o de relator/i,
   /designa[çc][ãa]o (de|do) relator/i, /com a relatoria|aguardando parecer/i, /vista/i, /audi[êe]ncia p[úu]blica/i, /despacho|chancela|encaminhamento|recebimento|leitura/i];
 const simples = s => { const i = SITUACOES.findIndex(rx => rx.test(s || "")); return i >= 0 ? T().sit[i] : (s || T().sem_info); };
+const semSituacao = p => !p.situacao || p.situacao === "Sem informação";
 function agora(p) {
   if (p.estado === "rejeitada") return T().sit[0];
+  if (semSituacao(p) && p.etapa === 0 && p.orgaoAtual === "MESA") return T().recem;   // a Câmara ainda não deu situação a PECs recém-apresentadas
   if (p.estado === "aprovada") {
     const v = p.votacoes.filter(x => x.turno === 2 && x.aprovada).pop();
     if (v) return T().agora_aprov(T().naCasa[v.casa], dataBR(v.data), T().aCasa[v.casa === "camara" ? "senado" : "camara"]);
@@ -1219,7 +1221,7 @@ function renderPEC(id) {
     <div class="box com-fonte">${fonte(fichaURL(p), L.f_ficha)}
       <p><b>${esc(agora(p))}</b></p>
       ${principal ? `<p>${L.junto(`<a href="#pec-${principal.id}">${esc(principal.sigla)}${S(principal)?.apelido ? ` (${esc(S(principal).apelido)})` : ""}</a>`)}</p>` : ""}
-      <p class="muted small">${L.sit_oficial(esc(p.situacao), dataBR(p.ultimaMovimentacao), haQuanto(p.ultimaMovimentacao))}</p>
+      <p class="muted small">${L.sit_oficial(semSituacao(p) ? L.sit_vazia : `"${esc(p.situacao)}"`, dataBR(p.ultimaMovimentacao), haQuanto(p.ultimaMovimentacao))}</p>
     </div>
   </section>
 
